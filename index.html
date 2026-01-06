@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Perpustakaan tugas uas web1</title>
+    <style>
+        /* CSS DASAR */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            background-color: #fff5f7; /* Background utama pink sangat muda */
+            color: #4a4a4a;
+        }
+
+        /* 3. CSS SIDEBAR (TEMA PINK) */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: linear-gradient(180deg, #ff748c 0%, #ff4d6d 100%); /* Gradasi Pink */
+            color: white;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            box-shadow: 4px 0px 10px rgba(255, 77, 109, 0.2);
+        }
+
+        .sidebar header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 1.3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 2. NAVIGASI */
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 10px 0;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        /* KONTEN UTAMA */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            width: 100%;
+        }
+
+        section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.05);
+            border: 1px solid #ffe3e8;
+        }
+
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-top: 0;
+        }
+
+        /* 5. TABEL & FORM PINK */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        th {
+            background-color: #ff8fa3;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ffe3e8;
+        }
+
+        tr:hover {
+            background-color: #fff9fa;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 450px;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 2px solid #ffe3e8;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff748c;
+        }
+
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background-color: #ff0a36;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        /* 8. RESPONSIVITAS */
+        @media (max-width: 768px) {
+            .sidebar { width: 80px; padding: 15px; }
+            .sidebar h2, nav span { display: none; }
+            .main-content { margin-left: 80px; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <header>
+            <h2>Perpus<span style="color: #ffe3e8;">Pink</span></h2>
+            <img src="logoooo.jpeg" alt="logo" width="100" height="100">
+        </header>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('beranda')">🏠 <span>Beranda</span></a></li>
+                <li><a href="#" onclick="showPage('transaksi')">📝 <span>Transaksi</span></a></li>
+                <li><a href="#" onclick="showPage('profil')">👤 <span>Profil</span></a></li>
+                <li><a href="#" onclick="showPage('login')">🔑 <span>Login</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <section id="beranda" class="active">
+            <h1>Dashboard Utama</h1>
+            <p>Selamat datang, Admin! Kelola perpustakaan dengan penuh semangat hari ini.</p>
+            <div style="background: #fff0f3; padding: 20px; border-radius: 10px; border-left: 5px solid #ff4d6d;">
+                Silakan gunakan navigasi samping untuk mengakses data peminjaman buku.
+            </div>
+        </section>
+
+        <section id="transaksi">
+            <h1>Form Transaksi</h1>
+            <form id="formTransaksi">
+                <input type="text" id="nama" placeholder="Nama Mahasiswa / Peminjam">
+                <input type="text" id="judul" placeholder="Judul Buku yang Dipinjam">
+                <select id="kategori">
+                    <option value="">-- Pilih Kategori Buku --</option>
+                    <option value="Teknologi">Teknologi</option>
+                    <option value="Sains">Sains</option>
+                    <option value="Novel">Novel</option>
+                </select>
+                <button type="button" onclick="validasiData()">Simpan Transaksi</button>
+            </form>
+
+            <h3 style="margin-top: 40px; color: #ff4d6d;">Data Peminjaman Terkini</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Peminjam</th>
+                        <th>Judul Buku</th>
+                        <th>Kategori</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelBody">
+                    <tr>
+                        <td>Ainun Nisa</td>
+                        <td>Belajar Web 1</td>
+                        <td>Teknologi</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="profil">
+            <h1>Profil Aplikasi</h1>
+            <p><strong>Admin:</strong> Ainun Nisa</p>
+            <p><strong>Instansi:</strong> Universitas Pamulang</p>
+            <p><strong>Status Sistem:</strong> <span style="color: #27ae60;">Aktif</span></p>
+        </section>
+
+        <section id="login">
+            <h1>Login Admin</h1>
+            <form>
+                <input type="text" placeholder="Username">
+                <input type="password" placeholder="Password">
+                <button type="submit">Masuk ke Sistem</button>
+            </form>
+        </section>
+
+        <footer style="margin-top: 50px; font-size: 0.85rem; color: #ffb3c1; text-align: center;">
+            &copy; 2026 Admin Perpustakaan S-1 Sistem Informasi universitas Pamulang
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi Navigasi Halaman
+        function showPage(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // 9. VALIDASI JS
+        function validasiData() {
+            const nama = document.getElementById('nama').value;
+            const judul = document.getElementById('judul').value;
+            const kat = document.getElementById('kategori').value;
+
+            if(!nama || !judul || !kat) {
+                alert("Opps! Pastikan semua data transaksi sudah terisi dengan benar.");
+                return;
+            }
+
+            // Tambahkan baris baru ke tabel
+            const table = document.getElementById('tabelBody');
+            const row = table.insertRow();
+            row.innerHTML = `<td>${nama}</td><td>${judul}</td><td>${kat}</td>`;
+            
+            alert("Data Transaksi Berhasil Ditambahkan!");
+            document.getElementById('formTransaksi').reset();
+        }
+    </script>
+</body>
+</html>
